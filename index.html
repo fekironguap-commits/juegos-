@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXEL ARCADE — Tu universo de juegos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b16;--panel:#111629;--line:#293452;--txt:#f5f7ff;--muted:#9aa6c4;--cyan:#47e6dc;--pink:#ff5bbd;--violet:#9476ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px Inter,Arial;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 8%,#26306a77,transparent 34%),radial-gradient(ellipse at 90% 25%,#6a205377,transparent 30%),linear-gradient(#090b16,#0c1020)}
+header{max-width:1320px;margin:auto;padding:25px 28px 15px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:13px}
+.logoMark{height:48px;width:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));display:grid;place-items:center;color:#090b16;font-size:25px}
+.brand{font:800 20px Orbitron;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+button{border:0;border-radius:12px;padding:12px 17px;font:700 13px Inter;cursor:pointer;color:#090b16;background:linear-gradient(100deg,var(--cyan),#9af7d8);transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.alt{background:#1b2440;color:var(--txt);border:1px solid #354363}
+button.pink{background:linear-gradient(100deg,var(--pink),#ff9cce)}
+button.red{background:#48253d;color:#ffc9e9}
+main{max-width:1320px;margin:auto;padding:12px 28px 60px}
+.hero{position:relative;overflow:hidden;min-height:250px;border:1px solid #45416c;border-radius:25px;padding:32px 38px;background:linear-gradient(110deg,#202957,#35245e 52%,#54234f);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.heroText{position:relative;z-index:1;max-width:600px}
+.eyebrow{font:700 10px Orbitron;letter-spacing:3px;color:var(--cyan)}
+h1{font:800 clamp(27px,4vw,47px) Orbitron;margin:13px 0 10px;line-height:1.15}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:#d4d7f1;max-width:510px;line-height:1.7}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap}
+.heroArt{font-size:110px;filter:drop-shadow(0 15px 25px #08071699);transform:rotate(-10deg);margin-right:7%}
+.stats{display:flex;gap:12px;margin:20px 0 28px;flex-wrap:wrap}
+.stat{background:#11182b;border:1px solid var(--line);border-radius:14px;padding:12px 17px;min-width:135px}
+.stat b{display:block;font:700 19px Orbitron;color:var(--cyan)}
+.stat small{color:var(--muted);font-size:11px}
+.sectionTop{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:27px 0 15px}
+.sectionTop h2{font:700 17px Orbitron;margin:0}
+.sectionTop p{color:var(--muted);font-size:12px}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.search{background:#11182b;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:11px 13px;width:min(260px,70vw);font:13px Inter}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:#121a2f;color:#b9c4e1;border:1px solid #2d3958;border-radius:30px;padding:8px 13px;font-size:11px}
+.chip.active{background:#253d51;color:var(--cyan);border-color:#47e6dc88}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:17px}
+.game{background:linear-gradient(155deg,#171f37,#101628);border:1px solid #2a3654;border-radius:18px;min-height:245px;display:flex;flex-direction:column;transition:.2s;overflow:hidden}
+.game:hover{transform:translateY(-5px);border-color:#5b6c9b;box-shadow:0 15px 35px #0006}
+.cover{height:116px;display:grid;place-items:center;font-size:53px;background:linear-gradient(135deg,#263c61,#49316a)}
+.cover.c1{background:linear-gradient(135deg,#174c5a,#246c75)}
+.cover.c2{background:linear-gradient(135deg,#57305f,#963d73)}
+.cover.c3{background:linear-gradient(135deg,#3b356e,#6252a7)}
+.cover.c4{background:linear-gradient(135deg,#654a26,#a16a36)}
+.cover.c5{background:linear-gradient(135deg,#244b37,#41845a)}
+.gameBody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game h3{font-size:15px;margin:0}
+.game p{font-size:11px;line-height:1.5;color:var(--muted);margin:0;min-height:32px}
+.gameFoot{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto}
+.gameFoot button{padding:8px 12px;font-size:11px}
+.miniActions{display:flex;gap:6px}
+.miniActions button{padding:8px 9px}
+.empty{grid-column:1/-1;border:1px dashed #394766;border-radius:18px;padding:45px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--txt);font:700 16px Orbitron;margin:10px}
+.drop{margin-top:25px;border:1px dashed #3d4b6d;border-radius:16px;padding:19px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;font-size:12px}
+.drop.over{border-color:var(--cyan);background:#47e6dc12;color:var(--cyan)}
+footer{text-align:center;color:#65718f;font-size:11px;padding:28px}
+#player{display:none;position:fixed;inset:0;z-index:10;background:#05070d;flex-direction:column}
+.playerbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:8px 15px;background:#11182b;border-bottom:1px solid #2b3653;gap:10px}
+.playerbar strong{font:700 13px Orbitron}
+#frame{width:100%;height:calc(100% - 58px);border:0;background:white}
+dialog{width:min(700px,calc(100% - 25px));max-height:90vh;overflow:auto;background:#121a2e;color:var(--txt);border:1px solid #3a496d;border-radius:19px;padding:0}
+dialog::backdrop{background:#02040bcc}
+.modalHead{padding:18px 21px;border-bottom:1px solid #2b3856;display:flex;justify-content:space-between;align-items:center}
+.modalHead b{font:700 14px Orbitron}
+.modalBody{padding:20px;display:grid;gap:13px}
+.field{display:grid;gap:6px}
+.field label{font-size:11px;font-weight:700;color:#c9d2ed}
+.field input,.field textarea,.field select{width:100%;background:#0a1020;border:1px solid #34415f;border-radius:10px;padding:11px;color:var(--txt);font:13px Inter}
+.field textarea{min-height:210px;resize:vertical;font:12px/1.5 monospace}
+.field small{color:var(--muted);font-size:10px}
+.modalFoot{padding:14px 20px;border-top:1px solid #2b3856;display:flex;justify-content:flex-end;gap:9px}
+@media(max-width:650px){
+ header{padding:18px 16px}
+ main{padding:12px 16px 40px}
+ .hero{padding:25px 22px;min-height:220px}
+ .heroArt{font-size:68px;margin:0}
+ .hero p{font-size:13px}
+ .brand{font-size:16px}
+ .stats{gap:8px}
+ .stat{min-width:calc(33.3% - 6px);padding:10px}
+ .stat b{font-size:15px}
+ .controls{width:100%}
+ .search{flex:1;width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><div class="logoMark">✦</div><div><div class="brand">PIXEL <span>ARCADE</span></div><div class="tag">TU UNIVERSO · TUS REGLAS · TUS JUEGOS</div></div></div>
+ <button id="addTop">＋ CREAR JUEGO</button>
+</header>
+<main>
+ <section class="hero">
+  <div class="heroText">
+   <div class="eyebrow">◆ BIENVENIDO A TU ARCADE</div>
+   <h1>EL JUEGO<br>EMPIEZA <em>AQUÍ.</em></h1>
+   <p>Construye tu propia colección. Añade juegos HTML, personaliza tu biblioteca y entra a jugar con un solo clic.</p>
+   <div class="heroBtns"><button id="heroAdd">＋ Añadir mi primer juego</button><button class="alt" id="browseBtn">Explorar biblioteca ↓</button></div>
+  </div>
+  <div class="heroArt">👾</div>
+ </section>
+ <div class="stats">
+  <div class="stat"><b id="total">0</b><small>JUEGOS EN TU ARCADE</small></div>
+  <div class="stat"><b>∞</b><small>DIVERSIÓN ILIMITADA</small></div>
+  <div class="stat"><b>HTML</b><small>FORMATO ABIERTO</small></div>
+ </div>
+ <section id="library">
+  <div class="sectionTop">
+   <div><h2>▸ MI BIBLIOTECA</h2><p>Todos tus juegos, en un solo lugar.</p></div>
+   <div class="controls"><input class="search" id="search" placeholder="⌕ Buscar juego..."><button class="alt" id="importBtn">↑ Importar HTML</button></div>
+  </div>
+  <div class="filters">
+   <button class="chip active" data-filter="all">Todos</button>
+   <button class="chip" data-filter="action">⚡ Acción</button>
+   <button class="chip" data-filter="adventure">🗺️ Aventura</button>
+   <button class="chip" data-filter="puzzle">🧩 Puzzle</button>
+   <button class="chip" data-filter="other">✦ Otros</button>
+  </div>
+  <div class="grid" id="games"></div>
+  <div class="drop" id="drop">📂 <span><b>Arrastra archivos .html aquí</b><br>o usa “Importar HTML” para añadir juegos.</span></div>
+  <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden multiple>
+ </section>
+</main>
+<footer>PIXEL ARCADE · HECHO PARA JUGAR · Tus juegos se guardan en este navegador</footer>
+
+<div id="player">
+ <div class="playerbar"><strong id="playingTitle">AHORA JUGANDO</strong><div style="display:flex;gap:8px"><button class="alt" id="fullBtn">⛶ Pantalla completa</button><button class="pink" id="closeBtn">✕ Salir</button></div></div>
+ <iframe id="frame" title="Juego HTML" sandbox="allow-scripts allow-forms allow-pointer-lock" allow="fullscreen; gamepad" allowfullscreen></iframe>
+</div>
+
+<dialog id="modal">
+ <form id="form">
+  <div class="modalHead"><b id="modalTitle">✦ AÑADIR JUEGO</b><button type="button" class="alt" id="xBtn">✕</button></div>
+  <div class="modalBody">
+   <div class="field"><label>NOMBRE DEL JUEGO</label><input id="name" maxlength="60" required placeholder="Ej. Aventura Pixel"></div>
+   <div class="field"><label>DESCRIPCIÓN</label><input id="desc" maxlength="120" placeholder="¿De qué trata tu juego?"></div>
+   <div class="field"><label>CATEGORÍA</label><select id="category"><option value="other">✦ Otros</option><option value="action">⚡ Acción</option><option value="adventure">🗺️ Aventura</option><option value="puzzle">🧩 Puzzle</option></select></div>
+   <div class="field"><label>CÓDIGO FUENTE HTML</label><textarea id="code" required spellcheck="false" placeholder="Pega aquí tu código HTML completo..."></textarea><small>Incluye aquí el HTML, CSS y JavaScript del juego.</small></div>
+  </div>
+  <div class="modalFoot"><button type="button" class="alt" id="cancelBtn">Cancelar</button><button type="submit">Guardar en mi arcade ✦</button></div>
+ </form>
+</dialog>
+
+<script>
+const KEY='pixel_arcade_library_v2';
+let games=[],editing=null,filter='all';
+try{games=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(games))games=[]}catch{games=[]}
+const $=id=>document.getElementById(id);
+const icons={action:'⚔️',adventure:'🗺️',puzzle:'🧩',other:'🎮'};
+const covers=['c1','c2','c3','c4','c5'];
+
+function persist(){localStorage.setItem(KEY,JSON.stringify(games))}
+
+function render(){
+ let q=$('search').value.toLowerCase().trim();
+ let shown=games.filter(g=>(filter==='all'||(g.category||'other')===filter)&&(g.name+' '+(g.desc||'')).toLowerCase().includes(q));
+ $('total').textContent=games.length;
+ $('games').innerHTML='';
+ if(!shown.length){
+  $('games').innerHTML='<div class="empty"><div style="font-size:35px">👾</div><strong>'+(games.length?'NO HAY RESULTADOS':'TU ARCADE TE ESTÁ ESPERANDO')+'</strong>'+(games.length?'Intenta con otra búsqueda o categoría.':'Agrega tu primer juego HTML y llena esta biblioteca de aventuras.')+'</div>';
+  return;
+ }
+ shown.forEach((g,i)=>{
+  let card=document.createElement('article');card.className='game';
+  let cover=document.createElement('div');cover.className='cover '+covers[i%covers.length];
+  let em=document.createElement('span');em.textContent=icons[g.category||'other'];cover.append(em);
+  let body=document.createElement('div');body.className='gameBody';
+  let title=document.createElement('h3');title.textContent=g.name;
+  let desc=document.createElement('p');desc.textContent=g.desc||'Listo para jugar. ¡Que comience la aventura!';
+  let foot=document.createElement('div');foot.className='gameFoot';
+  let play=document.createElement('button');play.textContent='▶ JUGAR';play.onclick=()=>playGame(g.id);
+  let actions=document.createElement('div');actions.className='miniActions';
+  let edit=document.createElement('button');edit.className='alt';edit.textContent='✎';edit.title='Editar';edit.onclick=()=>openModal(g);
+  let del=document.createElement('button');del.className='red';del.textContent='⌫';del.title='Borrar';del.onclick=()=>removeGame(g.id);
+  actions.append(edit,del);foot.append(play,actions);body.append(title,desc,foot);card.append(cover,body);$('games').append(card);
+ });
+}
+
+function openModal(g=null){
+ editing=g?.id||null;
+ $('modalTitle').textContent=g?'✎ EDITAR JUEGO':'✦ AÑADIR JUEGO';
+ $('name').value=g?.name||'';$('desc').value=g?.desc||'';
+ $('category').value=g?.category||'other';$('code').value=g?.code||'';
+ $('modal').showModal();$('name').focus();
+}
+
+function removeGame(id){
+ let g=games.find(x=>x.id===id);
+ if(g&&confirm('¿Quieres eliminar "'+g.name+'"?')){
+  games=games.filter(x=>x.id!==id);persist();render();
+ }
+}
+
+function playGame(id){
+ let g=games.find(x=>x.id===id);if(!g)return;
+ $('playingTitle').textContent='▶ '+g.name.toUpperCase();
+ $('frame').srcdoc=g.code;$('player').style.display='flex';
+}
+
+function closeGame(){$('frame').srcdoc='';$('player').style.display='none'}
+
+function addFile(file){
+ if(!file)return;
+ let reader=new FileReader();
+ reader.onload=()=>openModal({name:file.name.replace(/\.html?$/i,''),desc:'Importado desde archivo',category:'other',code:reader.result});
+ reader.readAsText(file);
+}
+
+$('addTop').onclick=$('heroAdd').onclick=()=>openModal();
+$('browseBtn').onclick=()=>$('library').scrollIntoView({behavior:'smooth'});
+$('search').oninput=render;
+
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+ filter=b.dataset.filter;
+ document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));
+ render();
+});
+
+$('xBtn').onclick=$('cancelBtn').onclick=()=>$('modal').close();
+
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ let item={name:$('name').value.trim(),desc:$('desc').value.trim(),category:$('category').value,code:$('code').value};
+ if(!item.name||!item.code)return;
+ if(editing){
+  let old=games.find(x=>x.id===editing);if(old)Object.assign(old,item);
+ }else{
+  games.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),...item});
+ }
+ persist();render();$('modal').close();
+};
+
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{[...e.target.files].forEach(addFile);e.target.value=''};
+
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{
+ e.preventDefault();$('drop').classList.remove('over');
+ [...e.dataTransfer.files].filter(f=>/\.html?$/i.test(f.name)).forEach(addFile);
+};
+
+$('closeBtn').onclick=closeGame;
+$('fullBtn').onclick=async()=>{
+ try{await $('frame').requestFullscreen()}
+ catch{alert('Tu navegador no permitió la pantalla completa.')}
+};
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('player').style.display==='flex'&&!document.fullscreenElement)closeGame();
+});
+render();
+</script>
+</body>
+</html>
